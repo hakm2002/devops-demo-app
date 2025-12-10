@@ -1,0 +1,29 @@
+services:
+  demo-app:
+    build: .
+    container_name: demo-app
+    ports:
+      - "8080:80"
+    depends_on:
+      - mariadb
+    environment:
+      - MYSQL_HOST=mariadb
+      - MYSQL_USER=devops
+      - MYSQL_PASSWORD=devopspass
+      - MYSQL_DATABASE=devopsdemo
+
+  mariadb:
+    image: mariadb:10.5
+    container_name: mariadb
+    environment:
+      - MYSQL_ROOT_PASSWORD=rootpass
+      - MYSQL_DATABASE=devopsdemo
+      - MYSQL_USER=devops
+      - MYSQL_PASSWORD=devopspass
+    volumes:
+      - mariadb_data:/var/lib/mysql
+    ports:
+      - "3306:3306"
+
+volumes:
+  mariadb_data:
